@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI - Chăm Sóc Sức Khỏe Chủ Động</title>
+    <meta name="description" content="MedAI là ứng dụng di động giúp bạn đặt lịch khám, quản lý hồ sơ sức khỏe và kết nối với bác sĩ một cách nhanh chóng và tiện lợi.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+        }
+        /* Custom styles for the app logo */
+        .medai-logo-icon {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4ADE80, #34D399);
+            border-radius: 8px;
+            position: relative;
+        }
+        .medai-logo-icon::before {
+            content: '+';
+            font-size: 24px;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 300;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top, rgba(236, 253, 245, 0.8), transparent 70%);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(52, 211, 153, 0.2), 0 4px 6px -2px rgba(52, 211, 153, 0.1);
+        }
+        /* Animation on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Gemini AI Demo styles */
+        .gemini-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            border: 1px solid #e5e7eb;
+        }
+        .gemini-response {
+            min-height: 100px;
+            white-space: pre-wrap;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #34D399;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <nav class="flex items-center justify-between">
+                <a href="#home" class="flex items-center space-x-2">
+                    <span class="medai-logo-icon"></span>
+                    <span class="text-2xl font-bold text-gray-800">MedAI</span>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-green-500 transition">Tính năng</a>
+                    <a href="#gemini-features" class="text-gray-600 hover:text-green-500 transition">Tính năng AI ✨</a>
+                    <a href="#partners" class="text-gray-600 hover:text-green-500 transition">Đối tác</a>
+                    <a href="#team" class="text-gray-600 hover:text-green-500 transition">Đội ngũ</a>
+                    <a href="#faq" class="text-gray-600 hover:text-green-500 transition">Hỏi đáp</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                     <a href="#" class="hidden sm:inline-block bg-green-500 text-white font-semibold px-5 py-2.5 rounded-lg shadow-md cta-button">
+                        Tải ứng dụng
+                    </a>
+                    <button id="mobile-menu-button" class="lg:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4 space-y-2">
+                 <a href="#features" class="block text-gray-600 hover:text-green-500 transition px-4 py-2 rounded-md hover:bg-gray-50">Tính năng</a>
+                 <a href="#gemini-features" class="block text-gray-600 hover:text-green-500 transition px-4 py-2 rounded-md hover:bg-gray-50">Tính năng AI ✨</a>
+                 <a href="#partners" class="block text-gray-600 hover:text-green-500 transition px-4 py-2 rounded-md hover:bg-gray-50">Đối tác</a>
+                 <a href="#team" class="block text-gray-600 hover:text-green-500 transition px-4 py-2 rounded-md hover:bg-gray-50">Đội ngũ</a>
+                 <a href="#faq" class="block text-gray-600 hover:text-green-500 transition px-4 py-2 rounded-md hover:bg-gray-50">Hỏi đáp</a>
+                 <a href="#" class="block bg-green-500 text-white text-center font-semibold px-5 py-2.5 rounded-lg shadow-md mt-2 cta-button">
+                    Tải ứng dụng
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="pt-32 pb-20 relative overflow-hidden">
+            <div class="hero-gradient absolute inset-0"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <span class="inline-block bg-green-100 text-green-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">Your Health, Our AI</span>
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                            Chăm sóc sức khỏe <span class="text-green-500">thông minh,</span> ngay trong tầm tay.
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                            Tạm biệt cảnh chờ đợi mệt mỏi. MedAI, nay được tăng cường bởi Gemini, giúp bạn đặt lịch, quản lý hồ sơ và giải đáp thắc mắc y tế một cách thông minh.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="#" class="w-full sm:w-auto"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" class="rounded-lg h-[60px]"></a>
+                            <a href="#" class="w-full sm:w-auto"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/vi_badge_web_generic.png" alt="Get it on Google Play" class="rounded-lg h-[60px]"></a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa8e44.png-44df084a-df73-4577-aa50-ce46d662c2a0" alt="MedAI App Mockup" class="rounded-3xl shadow-2xl mx-auto transform hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Giải pháp y tế toàn diện cho bạn</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Mọi tiện ích y tế bạn cần, nay được gói gọn trong một ứng dụng duy nhất.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 reveal">
+                        <div class="bg-green-100 text-green-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Đặt lịch khám 24/7</h3>
+                        <p class="text-gray-600">Chọn bác sĩ và khung giờ phù hợp. Nhận thông báo nhắc nhở tự động, không lo quên lịch.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 reveal">
+                         <div class="bg-green-100 text-green-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3h2m-4 3h2m-4 3h2m-4 3h2"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Hồ sơ sức khỏe số</h3>
+                        <p class="text-gray-600">Lưu trữ kết quả xét nghiệm, đơn thuốc, lịch sử khám bệnh an toàn, bảo mật và dễ dàng truy cập.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 reveal">
+                         <div class="bg-green-100 text-green-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V7a2 2 0 012-2h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V8z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Tư vấn sức khỏe AI</h3>
+                        <p class="text-gray-600">Trợ lý y tế cá nhân, đưa ra gợi ý và hướng dẫn dựa trên các chỉ số và dữ liệu sức khỏe của bạn.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini Features Section -->
+        <section id="gemini-features" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Trải nghiệm Sức mạnh AI từ Gemini ✨</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Tích hợp mô hình ngôn ngữ tiên tiến của Google, MedAI mang đến những tính năng thông minh vượt trội, giúp bạn hiểu rõ hơn về sức khỏe của mình.</p>
+                </div>
+                <div class="gemini-card p-6 sm:p-8 reveal">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Hỏi Đáp Cùng Trợ Lý MedAI</h3>
+                    <div class="max-w-2xl mx-auto">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <label for="gemini-prompt" class="font-semibold text-gray-700">Đặt câu hỏi về sức khỏe:</label>
+                            <input type="text" id="gemini-prompt" class="w-full mt-2 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-green-400" placeholder="Ví dụ: Panadol là thuốc gì và dùng khi nào?">
+                        </div>
+                        <div class="text-center mt-4">
+                            <button id="gemini-submit" class="bg-green-500 text-white font-semibold px-8 py-3 rounded-lg shadow-md cta-button flex items-center justify-center mx-auto">
+                                <span id="gemini-button-text">Hỏi MedAI ✨</span>
+                                <div id="gemini-loader" class="loader hidden ml-3"></div>
+                            </button>
+                        </div>
+                        <div class="mt-6">
+                             <h4 class="font-semibold text-gray-700 mb-2">Câu trả lời từ AI:</h4>
+                             <div id="gemini-response-area" class="bg-green-50/50 p-4 rounded-lg border border-green-200 text-gray-700 gemini-response">
+                                Vui lòng đặt câu hỏi ở trên để nhận được câu trả lời thông minh từ Trợ lý MedAI.
+                             </div>
+                        </div>
+                        <p class="text-xs text-center text-gray-500 mt-4">Lưu ý: Tính năng này chỉ cung cấp thông tin tham khảo, không thay thế cho chẩn đoán của bác sĩ.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- For Partners Section -->
+        <section id="partners" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop" alt="Healthcare Partner" class="rounded-2xl shadow-lg">
+                    </div>
+                    <div class="reveal">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Dành cho Đối tác Y tế</h2>
+                        <p class="text-lg text-gray-600 mb-6">Hợp tác cùng MedAI để tối ưu hóa quy trình vận hành, nâng cao trải nghiệm bệnh nhân và tiếp cận cộng đồng người dùng rộng lớn.</p>
+                        <ul class="space-y-3 text-gray-600 mb-8">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Quản lý lịch hẹn thông minh, giảm thiểu thời gian trống.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Giảm tải công việc hành chính, giấy tờ cho nhân viên.</span>
+                            </li>
+                             <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Xây dựng hình ảnh chuyên nghiệp và hiện đại cho phòng khám.</span>
+                            </li>
+                        </ul>
+                         <a href="#" class="bg-green-500 text-white font-semibold px-6 py-3 rounded-lg shadow-md cta-button inline-block">
+                            Trở thành Đối tác
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Team Section -->
+        <section id="team" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Đội ngũ tâm huyết</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Chúng tôi là những người trẻ đam mê công nghệ và khát khao tạo ra sự thay đổi tích cực cho ngành y tế Việt Nam.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8">
+                    <!-- Team Member -->
+                    <div class="text-center reveal">
+                        <img class="w-32 h-32 rounded-full object-cover mx-auto shadow-lg mb-4" src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa91c9.png-180ee9b4-edf6-4487-a652-816cc2f10e31" alt="Nguyễn Quốc Bửu">
+                        <h4 class="font-bold text-lg">Nguyễn Quốc Bửu</h4>
+                        <p class="text-sm text-gray-500">Giám đốc Vận hành</p>
+                    </div>
+                    <!-- Team Member -->
+                    <div class="text-center reveal">
+                        <img class="w-32 h-32 rounded-full object-cover mx-auto shadow-lg mb-4" src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa8e9f.png-8da57201-0103-4c43-a64a-3c259dfa08d6" alt="Đỗ Thanh Cao">
+                        <h4 class="font-bold text-lg">Đỗ Thanh Cao</h4>
+                        <p class="text-sm text-gray-500">Giám đốc Kỹ thuật</p>
+                    </div>
+                     <!-- Team Member -->
+                    <div class="text-center reveal">
+                        <img class="w-32 h-32 rounded-full object-cover mx-auto shadow-lg mb-4" src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa9285.png-54096277-12ea-4763-ae09-17645c3ee4c9" alt="Đặng Đồng Đằng">
+                        <h4 class="font-bold text-lg">Đặng Đồng Đằng</h4>
+                        <p class="text-sm text-gray-500">Giám đốc Tài chính</p>
+                    </div>
+                     <!-- Team Member -->
+                    <div class="text-center reveal">
+                        <img class="w-32 h-32 rounded-full object-cover mx-auto shadow-lg mb-4" src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa9569.png-1610a6bf-02fa-4299-b4bf-e4769e65ac59" alt="K' Hà">
+                        <h4 class="font-bold text-lg">K' Hà</h4>
+                        <p class="text-sm text-gray-500">Giám đốc CSKH</p>
+                    </div>
+                     <!-- Team Member -->
+                    <div class="text-center reveal">
+                        <img class="w-32 h-32 rounded-full object-cover mx-auto shadow-lg mb-4" src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa9607.png-ffcae18f-b482-49b1-9324-a6a6f95eb316" alt="Lê Phúc Hải">
+                        <h4 class="font-bold text-lg">Lê Phúc Hải</h4>
+                        <p class="text-sm text-gray-500">Giám đốc Chiến lược</p>
+                    </div>
+                     <!-- Team Member -->
+                    <div class="text-center reveal">
+                        <img class="w-32 h-32 rounded-full object-cover mx-auto shadow-lg mb-4" src="https://www.gstatic.com/generative-ai-studio/user-uploaded-assets/image_aa98ef.png-66aa1152-736c-40bb-a716-d1217e8580d5" alt="Trần Thị Thùy Giang">
+                        <h4 class="font-bold text-lg">Trần Thị Thùy Giang</h4>
+                        <p class="text-sm text-gray-500">Giám đốc Marketing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Câu hỏi thường gặp</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Những điều bạn có thể thắc mắc về MedAI.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="reveal">
+                        <div class="faq-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <button class="faq-question w-full flex justify-between items-center text-left p-6 font-semibold">
+                                <span>MedAI có miễn phí không?</span>
+                                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                                <p>Hoàn toàn miễn phí! Bạn có thể tải và sử dụng các tính năng cơ bản của MedAI như đặt lịch và quản lý hồ sơ sức khỏe mà không tốn bất kỳ chi phí nào.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- FAQ Item 2 -->
+                    <div class="reveal">
+                        <div class="faq-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <button class="faq-question w-full flex justify-between items-center text-left p-6 font-semibold">
+                                <span>Thông tin sức khỏe của tôi có được bảo mật?</span>
+                                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                                <p>Bảo mật là ưu tiên hàng đầu của chúng tôi. MedAI áp dụng các tiêu chuẩn bảo mật cao nhất để đảm bảo mọi thông tin cá nhân và dữ liệu y tế của bạn được mã hóa và bảo vệ an toàn tuyệt đối.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- FAQ Item 3 -->
+                    <div class="reveal">
+                        <div class="faq-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                            <button class="faq-question w-full flex justify-between items-center text-left p-6 font-semibold">
+                                <span>Làm thế nào để phòng khám của tôi tham gia MedAI?</span>
+                                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0 text-gray-600">
+                                <p>Rất đơn giản! Bạn chỉ cần vào mục "Dành cho Đối tác Y tế" trên website của chúng tôi và điền vào form đăng ký. Đội ngũ MedAI sẽ liên hệ với bạn trong thời gian sớm nhất để hướng dẫn các bước tiếp theo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+                <div>
+                    <a href="#home" class="flex items-center space-x-2 mb-4">
+                        <span class="medai-logo-icon"></span>
+                        <span class="text-2xl font-bold text-white">MedAI</span>
+                    </a>
+                    <p class="text-gray-400">Sức khỏe cho mọi người – Không ai bị bỏ lại phía sau.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Sản phẩm</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-white">Tính năng</a></li>
+                        <li><a href="#gemini-features" class="text-gray-400 hover:text-white">Tính năng AI</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Bảo mật</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h5 class="font-bold mb-4">Công ty</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#team" class="text-gray-400 hover:text-white">Về chúng tôi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tuyển dụng</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h5 class="font-bold mb-4">Tải ứng dụng</h5>
+                    <div class="flex flex-col space-y-3">
+                         <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" class="rounded-lg h-[50px] w-auto"></a>
+                         <a href="#"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/vi_badge_web_generic.png" alt="Get it on Google Play" class="rounded-lg h-[50px] w-auto"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">&copy; 2025 MedAI. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.494v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg></a>
+                    <a href="#" class="text-gray-500 hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44c0-.795-.645-1.44-1.441-1.44z"></path></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Gemini API Integration ---
+        const geminiSubmitButton = document.getElementById('gemini-submit');
+        const geminiPromptInput = document.getElementById('gemini-prompt');
+        const geminiResponseArea = document.getElementById('gemini-response-area');
+        const geminiLoader = document.getElementById('gemini-loader');
+        const geminiButtonText = document.getElementById('gemini-button-text');
+        
+        const callGeminiAPI = async () => {
+            const userQuery = geminiPromptInput.value;
+            if (!userQuery) {
+                geminiResponseArea.textContent = 'Vui lòng nhập câu hỏi của bạn.';
+                return;
+            }
+
+            // Show loading state
+            geminiButtonText.classList.add('hidden');
+            geminiLoader.classList.remove('hidden');
+            geminiSubmitButton.disabled = true;
+            geminiResponseArea.textContent = 'Trợ lý AI đang suy nghĩ...';
+
+            const apiKey = ""; // Leave empty, Canvas will handle it
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const systemPrompt = "Bạn là một trợ lý y tế AI thân thiện tên là MedAI. Hãy trả lời các câu hỏi về sức khỏe một cách rõ ràng, dễ hiểu cho người dùng phổ thông. Luôn nhấn mạnh rằng thông tin của bạn chỉ mang tính chất tham khảo và không thể thay thế cho chẩn đoán từ bác sĩ chuyên khoa. Không đưa ra chẩn đoán hay đơn thuốc.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    geminiResponseArea.textContent = candidate.content.parts[0].text;
+                } else {
+                    throw new Error('Không nhận được nội dung hợp lệ từ AI.');
+                }
+
+            } catch (error) {
+                console.error("Lỗi khi gọi Gemini API:", error);
+                geminiResponseArea.textContent = 'Đã có lỗi xảy ra. Vui lòng thử lại sau.';
+            } finally {
+                // Hide loading state
+                geminiButtonText.classList.remove('hidden');
+                geminiLoader.classList.add('hidden');
+                geminiSubmitButton.disabled = false;
+            }
+        };
+
+        geminiSubmitButton.addEventListener('click', callGeminiAPI);
+        geminiPromptInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                callGeminiAPI();
+            }
+        });
+
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            const icon = question.querySelector('svg');
+
+            question.addEventListener('click', () => {
+                const isVisible = !answer.classList.contains('hidden');
+                
+                document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.add('hidden'));
+                document.querySelectorAll('.faq-question svg').forEach(ic => ic.classList.remove('rotate-180'));
+
+                if (!isVisible) {
+                    answer.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Simple scroll reveal animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const elementsToReveal = document.querySelectorAll('.reveal');
+        elementsToReveal.forEach(el => observer.observe(el));
+
+        // Header shadow on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+
+</body>
+</html>
+
